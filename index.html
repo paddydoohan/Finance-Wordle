@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Finance Wordle — Daily Finance Term Puzzle</title>
+  <meta name="description" content="A daily Wordle-style puzzle that teaches you a finance term every day." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>FINANCE<span>WORDLE</span></h1>
+    <button id="help-btn" class="icon-btn" aria-label="How to play">?</button>
+  </header>
+
+  <main>
+    <div id="message-toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="board" class="board"></div>
+  </main>
+
+  <div id="keyboard" class="keyboard"></div>
+
+  <div id="help-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" data-close="help-modal" aria-label="Close">&times;</button>
+      <h2>How to Play</h2>
+      <p>Guess the finance term in 6 tries. Each guess must be a real attempt at the word, using only letters, and must match the length of that day's term.</p>
+      <p>After each guess, the tiles change color to show how close you were:</p>
+      <div class="help-example">
+        <div class="tile correct">A</div>
+        <div class="tile">P</div>
+        <div class="tile">R</div>
+      </div>
+      <ul>
+        <li><strong>Green</strong> — the letter is correct and in the right spot.</li>
+        <li><strong>Yellow</strong> — the letter is in the word, but the wrong spot.</li>
+        <li><strong>Gray</strong> — the letter isn't in the word at all.</li>
+      </ul>
+      <p>A new finance term unlocks every day at midnight UTC. Win or lose, you'll always see the answer and a plain-English explanation of what it means.</p>
+    </div>
+  </div>
+
+  <div id="end-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" data-close="end-modal" aria-label="Close">&times;</button>
+      <h2 id="end-title"></h2>
+      <div id="end-word"></div>
+      <p id="end-definition"></p>
+      <div id="countdown-wrap">
+        <span>Next term in</span>
+        <span id="countdown"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/words.js"></script>
+  <script src="js/daily.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

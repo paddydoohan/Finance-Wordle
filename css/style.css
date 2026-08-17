@@ -161,6 +161,49 @@ main {
   color: var(--text);
 }
 
+.hint-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.text-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  background: var(--surface);
+}
+
+.text-btn:disabled {
+  color: var(--text-dim);
+  border-color: var(--border);
+  cursor: default;
+  background: none;
+}
+
+.hint-text {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hint-text.hidden {
+  display: none;
+}
+
 .keyboard {
   display: flex;
   flex-direction: column;

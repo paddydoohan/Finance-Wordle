@@ -9,6 +9,8 @@
   const toastEl = document.getElementById("message-toast");
   const endModal = document.getElementById("end-modal");
   const helpModal = document.getElementById("help-modal");
+  const hintBtn = document.getElementById("hint-btn");
+  const hintText = document.getElementById("hint-text");
 
   const KEYBOARD_ROWS = [
     ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
@@ -132,6 +134,7 @@
       : "Out of guesses";
     document.getElementById("end-word").textContent = state.word;
     document.getElementById("end-definition").textContent = state.definition;
+    hintBtn.disabled = true;
     startCountdown();
     endModal.classList.remove("hidden");
   }
@@ -177,6 +180,14 @@
 
   document.getElementById("help-btn").addEventListener("click", () => {
     helpModal.classList.remove("hidden");
+  });
+
+  hintBtn.addEventListener("click", () => {
+    if (state.isOver) return;
+    hintText.textContent = state.definition;
+    hintText.classList.remove("hidden");
+    hintBtn.disabled = true;
+    hintBtn.textContent = "Hint revealed";
   });
 
   document.addEventListener("keydown", (e) => {
